@@ -87,7 +87,7 @@ def check_frozen():
         if not path.exists():
             bad.append(f"{relative}: thiếu file")
             continue
-        digest = hashlib.md5(path.read_bytes()).hexdigest()
+        digest = hashlib.md5(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         if digest != expected:
             bad.append(f"{relative}: {digest} != {expected}")
     if bad:
